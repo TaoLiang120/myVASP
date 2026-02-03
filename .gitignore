@@ -1,0 +1,23 @@
+# Do not track pyc files
+*.pyc
+
+# Do not track emacs backupfiles
+*~
+
+# Do not track pyment patch files
+*.patch
+
+# Do not track setup.py build files
+build/
+dist/
+myPolaron.egg-info/
+
+# Do not track VIM backup files
+\#*\#
+
+# Do not track VIM swap files
+*.swp
+
+# (neo)vim files
+.vim
+*.nvimlog
