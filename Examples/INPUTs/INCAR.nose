@@ -1,0 +1,34 @@
+ALGO = VeryFast
+PREC = low
+ISYM = 0
+IVDW = 0
+
+ISMEAR = 0
+SIGMA = 0.1
+NWRITE = 0
+
+LREAL = Auto
+NELM = 20
+
+IBRION = 0        ! MD (treat ionic degrees of freedom)
+NSW = 20000       ! no of ionic steps
+POTIM = 0.2      ! MD time step in fs
+
+MDALGO = 2        ! Nosé-Hoover thermostat
+SMASS = 1.0      ! Nosé mass
+
+TEBEG = 1000     ! temperature at beginning
+TEEND = 1000     ! temperature at end
+ISIF = 2        ! update positions; cell shape and volume fixed
+
+
+ISPIN = 2
+MAGMOM = 16*7.0 72*0.6
+EDIFF = 1.0E-4 
+EDIFFG = -0.01
+ENCUT = 520
+LASPH = False
+LORBIT = 11
+LWAVE = False
+LCHARG = False
+IWAVPR = 2 ! =0 if DLM_MD

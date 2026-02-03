@@ -1,0 +1,49 @@
+units         metal
+dimension     3
+atom_style    atomic
+atom_modify   map array
+boundary      p  p  p
+
+pair_style    eam/fs
+read_data     Fe1269_Fe54_screw.data
+#read_data     Fe1068_Fe84_screw.data
+pair_coeff    *  * MCM2011_eam.fs Fe Fe
+
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+
+thermo_style custom step temp pe ke etotal press
+thermo 10
+
+timestep     0.0025
+
+compute     pe  all pe
+compute     ke  all ke
+
+group gtype1 type 1
+group gtype2 type 2 
+
+fix  ffix gtype2 setforce NULL NULL 0.0
+#fix  ffix gtype2 setforce 0.0 0.0 0.0
+
+minimize     0.0 1.0e-6 10000   100000
+run 0
+write_data  relaxed_screw_min1.dat
+
+
+unfix  ffix
+fix  ffix gtype2 setforce 0.0 0.0 0.0
+velocity     gtype1 create 300.0 10 dist uniform
+fix          1nvt all nvt temp 300.0  300.0  $(100.0*dt)
+run          1000
+unfix        1nvt
+minimize  0.0 1.0e-6  10000   10000
+write_data  relaxed_screw_min2.dat
+
+
+unfix  ffix
+minimize     0.0 1.0e-6 10000   100000
+
+run 0
+write_data  relaxed_screw.dat
+#write_data  relaxed_fixed_corner_screw.dat
